@@ -1,0 +1,19 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / builds
+build/
+dist/
+*.spec
+*.exe
+
+# Installers
+python-*.exe
+
+# Large media files (optional, but good practice if not needed in repo)
+*.png
+!Inventory/image/icon.png
+!Inventory/image/logo.png
