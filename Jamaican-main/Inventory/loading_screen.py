@@ -77,8 +77,8 @@ class LoadingScreen(ctk.CTkFrame):
             self.progress += 0.02
             self.progress_bar.set(self.progress)
             self.percent_label.configure(text=f"{int(self.progress * 100)}%")
-            # Vary speed for a more "realistic" feel
-            delay = 20 if self.progress < 0.3 else 40 if self.progress < 0.7 else 15
+            # Vary speed for a more "realistic" feel (Faster now)
+            delay = 10 if self.progress < 0.3 else 20 if self.progress < 0.7 else 8
             self.after(delay, self.animate)
         else:
             self.after(500, self.on_complete)

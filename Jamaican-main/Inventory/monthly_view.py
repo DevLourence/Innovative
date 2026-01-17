@@ -38,9 +38,10 @@ class MonthlyFrame(ctk.CTkFrame):
         self.item_filter_cb.pack(side="left", padx=10)
 
         # Generate Button
-        ctk.CTkButton(top, text="GENERATE", command=self.load_report, 
+        self.generate_btn = ctk.CTkButton(top, text="GENERATE", command=self.load_report, 
                       fg_color="#D69E2E", text_color="black", width=120, 
-                      font=("Helvetica", 12, "bold")).pack(side="left", padx=5)
+                      font=("Helvetica", 12, "bold"))
+        self.generate_btn.pack(side="left", padx=5)
 
         # --- DYNAMIC TITLE LABEL (Updated via Generate) ---
         self.report_title = ctk.CTkLabel(self, text="READY TO GENERATE", 
@@ -82,6 +83,7 @@ class MonthlyFrame(ctk.CTkFrame):
         threading.Thread(target=fetch, daemon=True).start()
 
     def load_report(self):
+        self.generate_btn.configure(state="disabled", text="LOADING...")
         month_name = self.m_cb.get()
         month_num = f"{self.month_names.index(month_name) + 1:02d}"
         year_val = self.y_cb.get()
@@ -106,10 +108,12 @@ class MonthlyFrame(ctk.CTkFrame):
                     self.after(0, self._render)
             except Exception as e:
                 print(f"Error loading report: {e}")
+                self.after(0, lambda: self.generate_btn.configure(state="normal", text="GENERATE"))
         
         threading.Thread(target=run, daemon=True).start()
 
     def _render(self):
+        self.generate_btn.configure(state="normal", text="GENERATE")
         for i in self.tree.get_children(): 
             self.tree.delete(i)
         
